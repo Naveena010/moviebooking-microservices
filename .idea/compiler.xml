@@ -11,12 +11,14 @@
         <module name="movie-service" />
         <module name="discovery-server" />
         <module name="user-service" />
+        <module name="bookingservice" />
       </profile>
     </annotationProcessing>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="api-gateway" options="-parameters" />
+      <module name="bookingservice" options="-parameters" />
       <module name="discovery-server" options="-parameters" />
       <module name="movie-service" options="-parameters" />
       <module name="user-service" options="-parameters" />

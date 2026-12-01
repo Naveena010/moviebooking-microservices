@@ -2,9 +2,10 @@ package com.example.moviebooking.movieservice;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.scheduling.annotation.EnableScheduling;
 
-// TODO (you): add @EnableScheduling when you move SeatLockScheduler here.
 @SpringBootApplication
+@EnableScheduling
 public class MovieServiceApplication {
     public static void main(String[] args) {
         SpringApplication.run(MovieServiceApplication.class, args);

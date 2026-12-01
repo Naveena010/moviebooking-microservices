@@ -25,6 +25,7 @@
         <module>api-gateway</module>
         <module>user-service</module>
         <module>movie-service</module>
+        <module>bookingservice</module>
         <!-- TODO (you): <module>booking-service</module> -->
         <!-- TODO (you): <module>audit-service</module> -->
     </modules>
