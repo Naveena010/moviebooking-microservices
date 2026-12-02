@@ -26,10 +26,10 @@ public class BookingService {
     }
 
     public Booking confirmBooking(Long showSeatId, Long userId) {
-        // 1. movie-service checks the lock belongs to this user and marks the seat BOOKED
+
         SeatInfo seat = movieClient.bookSeat(showSeatId, userId);
 
-        // 2. save the booking here. If that fails, undo step 1 (compensation).
+
         try {
             Booking booking = new Booking();
             booking.setUserId(userId);
@@ -44,8 +44,7 @@ public class BookingService {
         }
     }
 
-    // @Transactional includes the remote call: if releasing the seat fails,
-    // the status change rolls back, so booking and seat never disagree.
+
     @Transactional
     public void cancelBooking(Long bookingId, Long userId) {
         Booking booking = bookingRepository.findById(bookingId)
@@ -55,7 +54,7 @@ public class BookingService {
             throw new BookingAccessDeniedException("Not your booking");
         }
 
-        // Guard (new): don't release a seat that may have been re-booked by someone else
+
         if (booking.getStatus() == BookingStatus.CANCELLED) {
             return;
         }

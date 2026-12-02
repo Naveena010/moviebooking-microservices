@@ -37,7 +37,7 @@ public class AuthService {
     }
 
     public AuthResponse login(LoginRequest request) {
-        // AuthenticationManager is gone; same check, done directly.
+
         User user = userRepository.findByEmail(request.getEmail())
                 .orElseThrow(InvalidCredentialsException::new);
 

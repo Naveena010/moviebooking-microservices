@@ -16,7 +16,7 @@ public class Booking {
 
     private Long userId;
     private Long showSeatId;
-    private String seatNumber;   // copied from movie-service when booking is confirmed
+    private String seatNumber;
 
     @Enumerated(EnumType.STRING)
     private BookingStatus status;

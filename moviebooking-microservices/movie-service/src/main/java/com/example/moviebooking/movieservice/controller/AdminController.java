@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-/** ADMIN role is enforced by the api-gateway for everything under /api/admin/**. */
+
 @RestController
 @RequestMapping("/api/admin")
 @RequiredArgsConstructor

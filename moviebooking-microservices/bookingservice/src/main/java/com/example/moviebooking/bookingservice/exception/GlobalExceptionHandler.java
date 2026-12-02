@@ -17,7 +17,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(FeignException.class)
     public ResponseEntity<Object> handleFeign(FeignException ex) {
-        // status -1 means movie-service could not be reached at all
+
         HttpStatus status = HttpStatus.resolve(ex.status());
         if (status == null) {
             return response(HttpStatus.SERVICE_UNAVAILABLE, "Movie service unavailable");
