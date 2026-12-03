@@ -1,7 +1,7 @@
 package com.example.moviebooking.movieservice.service;
 
-import com.example.moviebooking.movieservice.entity.ShowSeat;
 import com.example.moviebooking.movieservice.entity.SeatStatus;
+import com.example.moviebooking.movieservice.entity.ShowSeat;
 import com.example.moviebooking.movieservice.exception.ResourceNotFoundException;
 import com.example.moviebooking.movieservice.exception.SeatAlreadyBookedException;
 import com.example.moviebooking.movieservice.exception.SeatLockedException;

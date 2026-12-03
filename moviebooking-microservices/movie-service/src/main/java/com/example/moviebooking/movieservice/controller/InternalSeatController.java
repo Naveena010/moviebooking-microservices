@@ -6,6 +6,7 @@ import com.example.moviebooking.movieservice.service.SeatLockService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
+/** Called only by booking-service. Not routed by the gateway. */
 @RestController
 @RequestMapping("/internal/show-seats")
 @RequiredArgsConstructor

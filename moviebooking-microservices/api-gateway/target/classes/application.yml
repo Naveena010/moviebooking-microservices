@@ -44,3 +44,5 @@ eureka:
 
 jwt:
   secret: ${JWT_SECRET:Z2VuZXJhdGVfYV9sb25nX3JhbmRvbV9iYXNlNjRfc2VjcmV0X2hlcmVfMzJieXRlcw==}
+internal:
+  key: ${INTERNAL_KEY:change-me-internal-key}

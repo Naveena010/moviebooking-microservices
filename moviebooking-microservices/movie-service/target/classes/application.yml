@@ -21,3 +21,6 @@ eureka:
   client:
     service-url:
       defaultZone: http://localhost:8761/eureka
+
+internal:
+  key: ${INTERNAL_KEY:change-me-internal-key}
