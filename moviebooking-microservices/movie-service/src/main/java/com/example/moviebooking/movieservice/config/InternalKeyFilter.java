@@ -12,14 +12,18 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 
-/** Rejects any request that did not come through the gateway (or another trusted service). */
 @Component
 public class InternalKeyFilter extends OncePerRequestFilter {
 
     public static final String HEADER = "X-Internal-Key";
 
-    @Value("${internal.key}")
+    @Value("${internal.key:change-me-internal-key}")
     private String internalKey;
+
+    @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+        return request.getRequestURI().startsWith("/actuator/health");
+    }
 
     @Override
     protected void doFilterInternal(HttpServletRequest request,

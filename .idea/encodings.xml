@@ -3,7 +3,8 @@
   <component name="Encoding">
     <file url="file://$PROJECT_DIR$/moviebooking-microservices/api-gateway/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/moviebooking-microservices/audit-service/src/main/java" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/moviebooking-microservices/bookingservice/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/moviebooking-microservices/booking-service/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/moviebooking-microservices/config-server/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/moviebooking-microservices/discovery-server/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/moviebooking-microservices/movie-service/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/moviebooking-microservices/src/main/java" charset="UTF-8" />

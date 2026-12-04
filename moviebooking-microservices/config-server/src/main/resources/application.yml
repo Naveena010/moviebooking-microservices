@@ -1,0 +1,19 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: config-server
+  profiles:
+    active: native
+  cloud:
+    config:
+      server:
+        native:
+          search-locations: classpath:/shared
+          jwt:
+            secret: Z2VuZXJhdGVfYV9sb25nX3JhbmRvbV9iYXNlNjRfc2VjcmV0X2hlcmVfMzJieXRlcw==
+            expiration: 86400000
+
+          internal:
+            key: change-me-internal-key

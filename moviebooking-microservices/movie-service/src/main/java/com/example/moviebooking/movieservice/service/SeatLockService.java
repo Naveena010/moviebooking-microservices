@@ -50,6 +50,11 @@ public class SeatLockService {
         ShowSeat seat = showSeatRepository.findByIdForUpdate(showSeatId)
                 .orElseThrow(() -> new ResourceNotFoundException("Seat not found"));
 
+        // Retry by the same user after a timeout: already booked by them, so succeed again
+        if (seat.getStatus() == SeatStatus.BOOKED && userId.equals(seat.getLockedByUserId())) {
+            return seat;
+        }
+
         if (seat.getStatus() != SeatStatus.LOCKED || !seat.getLockedByUserId().equals(userId)) {
             throw new SeatLockedException("Seat not locked by you");
         }

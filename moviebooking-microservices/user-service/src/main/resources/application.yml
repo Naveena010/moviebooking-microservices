@@ -4,6 +4,8 @@ server:
 spring:
   application:
     name: user-service
+  config:
+    import: optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888}
   datasource:
     url: jdbc:mysql://localhost:3306/user_db?createDatabaseIfNotExist=true
     username: ${DB_USERNAME:root}
@@ -17,9 +19,18 @@ eureka:
   client:
     service-url:
       defaultZone: http://localhost:8761/eureka
+    healthcheck:
+      enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
 
 jwt:
   secret: ${JWT_SECRET:Z2VuZXJhdGVfYV9sb25nX3JhbmRvbV9iYXNlNjRfc2VjcmV0X2hlcmVfMzJieXRlcw==}
   expiration: 86400000
-  internal:
-    key: ${INTERNAL_KEY:change-me-internal-key}
+
+internal:
+  key: ${INTERNAL_KEY:change-me-internal-key}

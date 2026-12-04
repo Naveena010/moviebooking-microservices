@@ -13,6 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -26,9 +27,14 @@ public class BookingService {
     }
 
     public Booking confirmBooking(Long showSeatId, Long userId) {
+        // Already confirmed for this user? Return it (safe to retry)
+        Optional<Booking> existing = bookingRepository
+                .findFirstByShowSeatIdAndUserIdAndStatus(showSeatId, userId, BookingStatus.CONFIRMED);
+        if (existing.isPresent()) {
+            return existing.get();
+        }
 
         SeatInfo seat = movieClient.bookSeat(showSeatId, userId);
-
 
         try {
             Booking booking = new Booking();

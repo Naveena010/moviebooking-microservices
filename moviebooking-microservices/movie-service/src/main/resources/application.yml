@@ -4,6 +4,8 @@ server:
 spring:
   application:
     name: movie-service
+  config:
+    import: optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888}
   datasource:
     url: jdbc:mysql://localhost:3306/movie_db?createDatabaseIfNotExist=true
     username: ${DB_USERNAME:root}
@@ -21,6 +23,14 @@ eureka:
   client:
     service-url:
       defaultZone: http://localhost:8761/eureka
+    healthcheck:
+      enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
 
 internal:
   key: ${INTERNAL_KEY:change-me-internal-key}
